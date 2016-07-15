@@ -1,0 +1,44 @@
+var express = require('express');
+var router = express.Router();
+var moment = require('moment');
+var connection = require('../mysqlConnection');
+    var countI=0;
+    var countSO=0;
+    var countSL=0;
+
+router.get('/', function(req, res, next) {
+    var query = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM feelings';
+    connection.query(query, function(err, rows) {
+	console.log(rows);
+	res.render('index', {
+	    title: 'feeling feedback',
+	    boardList: rows
+	});
+    });
+console.log("I:"+countI+", SO:"+countSO+", SL:"+countSL);
+});
+
+router.post('/', function(req, res, next) {
+    var title = req.body.title;
+    var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+    var feeling=req.body.feeling;
+    console.log(title);
+    console.log(createdAt);
+    var query = 'INSERT INTO feelings (feeling, created_at) VALUES ("' + feeling + '", ' + '"' + createdAt + '")';
+
+   /* var countI=0;
+    var countSO=0;
+    var countSL=0;*/
+    if(feeling=="interesting")countI++;
+    if(feeling=="soso")countSO++;
+    if(feeling=="sleepy")countSL++;
+    var queryT = 'INSERT INTO tally (interesting, soso, sleepy) VALUES ("' +countI + '", ' + '"' +countSO+ '", ' + '"' +countSL+ '")';
+
+    connection.query(query, function(err, rows) {
+	connection.query(queryT, function(err, rows) {
+	    res.redirect('/');
+	});
+    });
+});
+
+module.exports = router;
