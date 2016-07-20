@@ -1,0 +1,29 @@
+var express = require('express');
+var router = express.Router();
+var moment = require('moment');
+var connection = require('../mysqlConnection');
+
+var arrayI=[];
+var arraySO=[];
+var arraySL=[];
+var time=[];
+
+
+var query = connection.query('select * from tally;', function (err, results) {
+	console.log('--- results ---');
+	console.log(results);
+	console.log('name is ...');
+	console.log(results[0].last_name);
+    for(var i=0;i<results.length;i++){
+	arrayI[i]=results[i]["interesting"];
+	arraySO[i]=results[i]["soso"];
+	arraySL[i]=results[i]["sleepy"];
+	time[i]=results[i]["time"];
+	console.log("i:"+i+" interesting:"+arrayI[i]+", soso:"+arraySO[i]+", sleepy:"+arraySL[i]+", time:"+time[i]);	
+    }
+console.log("length:"+arrayI.length);
+});
+connection.end(function() {
+	console.log('connection end');
+});
+
