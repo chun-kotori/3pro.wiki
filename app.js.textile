@@ -7,8 +7,8 @@ var bodyParser = require('body-parser');
 
 var routes = require('./routes/index');
 var users = require('./routes/users');
-var count = require('./routes/count');//+
-//var dbtest = require('./routes/dbtest');//書くと表示させる際に.ejsのforeachでエラー
+//var count = require('./routes/count');//+
+var dbtest = require('./routes/dbtest');//書くと表示させる際に.ejsのforeachでエラー
 
 var app = express();
 
@@ -26,8 +26,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', routes);
 app.use('/users', users);
-app.use('/count', count);//+
-//app.use('/dbtest', dbtest);//書くとコンパイル時にエラー
+//app.use('/count', count);//+
+app.use('/dbtest', dbtest);//+
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
