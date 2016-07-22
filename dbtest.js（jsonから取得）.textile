@@ -27,3 +27,4 @@ connection.end(function() {
 	console.log('connection end');
 });
 
+module.exports = router;
