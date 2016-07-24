@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Chart1_2.html</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.0.2/Chart.min.js" type="text/javascript"></script>
+
+    <style>
+      canvas{
+      }
+    </style>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title><% title %></title>
+  </head>
+  
+  <body>
+    <canvas id="line-area" width="800" height="400">
+      ※表示にはcanvas要素を解釈可能なブラウザが必要です
+    </canvas>
+
+    <script type="text/javascript">
+      <!--以下4つの変数は書き換え対象-->
+      var label=[1,2,3,4,5,6,7];
+      var interesting= [ 10, 20, 30, 40, 50, 60, 70 ];
+      var soso= [ 30, 60, 30, 80, 95, 20, 50 ];
+      var sleepy= [100, 97, 87, 50, 21, 13, 10 ];
+
+var lineChartData = {
+      type: "line",
+      labels : label,
+      datasets: [{
+      label: "興味ある",
+      backgroundColor: "rgba(255,192,203,0.2)",
+      borderColor: "rgba(255,105,180,1)",
+      pointBackgroundColor: "rgba(255,105,180,1)",
+      pointBorderColor : "white",
+      pointHoverBackgroundColor: "yellow",
+      pointHoverBorderColor: "red",
+      data : interesting
+      },{
+      label: "ふつう",
+      backgroundColor : "rgba(92,220,92,0.2)",
+      borderColor: "rgba(92,220,92,1)",
+      pointBackgroundColor: "rgba(92,220,92,1)",
+      pointBorderColor : "white",
+      pointHoverBackgroundColor: "yellow",
+      pointHoverBorderColor: "green",
+      data : soso
+      },{
+      label: "眠い",
+      backgroundColor: "rgba(151,187,205,0.2)",
+      borderColor: "rgba(151,187,205,1)",
+      pointBackgroundColor: "rgba(151,187,205,1)",
+      pointBorderColor : "white",
+      pointHoverBackgroundColor: "yellow",
+      pointHoverBorderColor: "blue",
+      data : sleepy,
+      }]  
+      };
+
+      //オプションの設定
+      var options= {
+      responsive: true,
+      bezierCurve : false,
+tooltips: {
+
+              callbacks: {
+                  label: function(tooltipItem, data) {
+                      var label = data.labels[tooltipItem.xLabel];
+                      return label;
+                  }
+              }
+          },
+      scales: {
+         xAxes: [{
+            display: true,
+            stacked: false,
+            gridLines: {
+               display: true
+            }
+         }],
+         yAxes: [{
+            display: true,
+            scaleLabel: {
+               display: true
+            }
+         }]
+      }
+      };
+      
+      /*window.onload = function(){
+      var ctx = document.getElementById("line-area").getContext("2d");
+      window.myLine = new Chart(ctx).Line(lineChartData, {
+      responsive: true,
+      },options);
+      }*/
+      window.onload = function(){
+      var ctx = document.getElementById("line-area").getContext("2d");
+      window.myLine = new Chart.Line(ctx,{
+      data: lineChartData,
+      options: options,
+      });
+}
+  
+    </script>
+    
+  </body>
+  
+</html>
