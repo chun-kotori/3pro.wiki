@@ -26,13 +26,17 @@
 	<%= interestingI %><br>
 	<%= sosoI %><br>
 	<%= sleepyI %><br-->
-    <div id="chartArea" class="center">
-      <canvas id="line-area" width="800" height="350">
+    <div id="chartArea">
+      <div id="pieLegend" align="center">
+	<a style="color:#ff69b4">■</a>興味ある　
+	<a style="color:#5cdc5c">■</a>ふつう　
+	<a style="color:#97bbcd">■</a>眠い
+      </div>
+      <canvas id="line-area" width="800" height="320">
 	※表示にはcanvas要素を解釈可能なブラウザが必要です
       </canvas>
-      <div id="pieLegend"></div>
     </div>
-
+    
     <script type="text/javascript">
 
       var label=[<%- labelI.time %>];//これだとカンマで区切られた1つの文字列だと認識されている
@@ -87,7 +91,6 @@
       window.onload = function(){
       var ctx = document.getElementById("line-area").getContext("2d");
       /*window.myLine*/var chart = new Chart(ctx).Line(lineChartData,options);
-      document.getElementById('chart_legend').innerHTML = chart.generateLegend();
       };
 
     </script>
