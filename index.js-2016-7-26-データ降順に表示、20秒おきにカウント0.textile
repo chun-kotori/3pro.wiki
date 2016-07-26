@@ -1,0 +1,84 @@
+var express = require('express');
+var router = express.Router();
+var moment = require('moment');
+var connection = require('../mysqlConnection');
+    var countI=0;
+    var countSO=0;
+    var countSL=0;
+var arrayI=[];
+var arraySO=[];
+var arraySL=[];
+var time=[];
+//var jikan= new Date();
+//var second = jikan.getSeconds();
+
+
+router.get('/', function(req, res, next) {
+    var query = 'SELECT *, DATE_FORMAT(created_at, \'%Y年%m月%d日 %k時%i分%s秒\') AS created_at FROM feelings ORDER BY f_id DESC';
+    connection.query(query, function(err, rows) {
+	console.log(rows);
+	res.render('index', {
+	    title: 'feeling feedback',
+	    boardList: rows
+	});	
+    });
+console.log("I:"+countI+", SO:"+countSO+", SL:"+countSL);
+});
+
+//postが来たら呼び出させる設定にする
+router.post('/', function(req, res, next) {
+    var title = req.body.title;
+    var createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
+    var feeling=req.body.feeling;
+    console.log(title);
+    console.log(createdAt);
+
+
+    var query = 'INSERT INTO feelings (feeling, created_at) VALUES ("' + feeling + '", ' + '"' + createdAt + '")';
+
+    if(feeling=="interesting")countI++;
+    if(feeling=="soso")countSO++;
+    if(feeling=="sleepy")countSL++;
+
+    var queryT = 'INSERT INTO tally (interesting,soso,sleepy,time) VALUES ("' + countI + '", ' + '"' + countSO + '", ' + '"' + countSL+ '", ' + '"' + createdAt+'")';
+    console.log(req.body.btn);
+    if(req.body.btn=="send"){
+	connection.query(query, function(err, rows) {
+	    connection.query(queryT, function(err, rows) {
+		res.redirect('/');		
+	    });
+	});
+    }
+    if(req.body.btn=="graph"){
+	var query = 'SELECT * FROM tally';
+	connection.query(query, function(err, rows) {
+	    console.log("length: "+rows.length);
+	    for(var i=0;i<rows.length;i++){
+		arrayI[i]=rows[i]["interesting"];
+		arraySO[i]=rows[i]["soso"];
+		arraySL[i]=rows[i]["sleepy"];
+		time[i]=rows[i]["time"];
+		//console.log("i:"+i+" interesting:"+arrayI[i]+", soso:"+arraySO[i]+", sleepy:"+arraySL[i]+", time:"+time[i]);	
+	    }
+	    console.log("time: "+time);
+	    res.render('chart1_2', {
+		title: 'feeling chart',
+		//boardList: rows,
+		labelI: time,
+		interestingI: arrayI,
+		sosoI: arraySO,
+		sleepyI: arraySL
+	    });
+	    
+	    console.log("arrayI:["+arrayI+"], arraySO:["+arraySO+"], arraySL:["+arraySL+"]");
+
+	});
+    }
+    setTimeout(function(){
+	countI=0;
+	countSO=0;
+	countSL=0; 
+    },20000);//10000mili:10秒待って初期化
+});
+
+module.exports = router;
